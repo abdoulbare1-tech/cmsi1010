@@ -20,7 +20,7 @@ def reverse_pair(t):
     if not isinstance(t, tuple):
         raise TypeError("t must be a tuple")
     if len(t) != 2:
-        raise ValueError
+        raise ValueError("t must contain exactly two elements")
     return (t[1], t[0])
 
 
@@ -34,7 +34,7 @@ def middle_element_of_list(a):
     """
     if not isinstance(a, list):
         raise TypeError("a must be a list")
-    if len(a) == 0:
+    if not a:
         raise IndexError("The list is empty")
     return a[(len(a) - 1) // 2]
 
@@ -65,7 +65,7 @@ def is_superset(a, b):
     If either a or b is not a set, raise a TypeError.
     """
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError("a must be a sets")
+        raise TypeError("a and b must both be sets")
     return a.issuperset(b)
 
 
@@ -75,7 +75,7 @@ def is_subset(a, b):
     If either a or b is not a set, raise a TypeError.
     """
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError("a must be a sets")
+        raise TypeError("a and b must both be sets")
     return a.issubset(b)
 
 
@@ -85,7 +85,7 @@ def is_disjoint(a, b):
     and False otherwise. If either a or b is not a set, raise a TypeError.
     """
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError("a must be a sets")
+        raise TypeError("a and b must both be sets")
     return a.isdisjoint(b)
 
 
@@ -115,7 +115,7 @@ def key_is_in_both_dictionaries(d1, d2, key):
     raise a TypeError.
     """
     if not isinstance(d1, dict) or not isinstance(d2, dict):
-        raise TypeError("d1 and d2 must be a dictionaries")
+        raise TypeError("d1 and d2 must both be dictionaries")
     return key in d1 and key in d2
 
 

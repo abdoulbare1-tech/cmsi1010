@@ -5,7 +5,7 @@
 import random
 
 
-templates = [
+TEMPLATES = [
     {
         "text": "A :adjective ghost is behind you!",
         "author": "Abdoul"
@@ -48,20 +48,18 @@ templates = [
     }
 ]
 
-
-yes_answers = {"yes", "y", "si", "sí", "oui"}
+YES_ANSWERS = {"yes", "y", "si", "sí", "oui"}
 
 
 def fill_template(story_template):
     """Replace the placeholders in a story with the user's answers."""
-    text = story_template["text"]
-    words = text.split()
+    words = story_template["text"].split()
 
-    for word in words:
+    for i, word in enumerate(words):
         if word.startswith(":"):
             placeholder = word[1:].rstrip(".,!?")
 
-            if placeholder[0].lower() in "aeiou":
+            if placeholder and placeholder[0].lower() in "aeiou":
                 article = "an"
             else:
                 article = "a"
@@ -76,20 +74,37 @@ def fill_template(story_template):
 
                 print("Please enter an answer between 1 and 30 characters.")
 
-            text = text.replace(":" + placeholder, answer, 1)
+            if i > 0 and words[i - 1].lower() in ("a", "an"):
+                capitalized = words[i - 1][0].isupper()
 
-    return text
+            if answer[0].lower() in "aeiou":
+                words[i - 1] = "An" if capitalized else "an"
+            else:
+                words[i - 1] = "A" if capitalized else "a"
+
+            punctuation = word[len(placeholder) + 1:]
+            words[i] = answer + punctuation
+
+    return " ".join(words)
 
 
-while True:
-    chosen_template = random.choice(templates)
-    story = fill_template(chosen_template)
+def main():
+    """Run the Mad Libs game."""
+    while True:
+        chosen_template = random.choice(TEMPLATES)
+        story = fill_template(chosen_template)
 
-    print("\n" + story)
-    print("\nTemplate written by " + chosen_template["author"])
+        print(f"\n{story}")
+        print(f"\nTemplate written by {chosen_template['author']}")
 
-    answer = input("\nDo you want to play again? ").strip().lower()
+        play_again = input(
+            "\nDo you want to play again? "
+        ).strip().lower()
 
-    if answer not in yes_answers:
-        print("Thanks for playing!")
-        break
+        if play_again not in YES_ANSWERS:
+            print("Thanks for playing!")
+            break
+
+
+if __name__ == "__main__":
+    main()

@@ -56,7 +56,7 @@ def count_of_latin_vowels(s):
     """
     count = 0
     for char in s:
-        if char in "aeiouAEIOU":
+        if char.lower() in "aeiou":
             count += 1
     return count
 
@@ -202,5 +202,4 @@ test_count_of_latin_vowels()
 test_at_beginning_or_end()
 test_longest_string()
 test_collatz()
-
 print("All tests passed!")

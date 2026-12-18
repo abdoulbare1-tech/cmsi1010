@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from random import shuffle
+ACE_HIGH_STRAIGHT = [1, 10, 11, 12, 13]
 
 
 @dataclass(frozen=True)
@@ -36,9 +37,16 @@ def deal_one_five_card_hand():
 
 
 def deal(number_of_hands, cards_per_hand):
-    if not isinstance(number_of_hands, int) or isinstance(number_of_hands, bool):
+    # Booleans are not valid counts, even though bool is a subclass of int.
+    if (
+        not isinstance(number_of_hands, int)
+        or isinstance(number_of_hands, bool)
+    ):
         raise TypeError("number_of_hands must be an integer")
-    if not isinstance(cards_per_hand, int) or isinstance(cards_per_hand, bool):
+    if (
+        not isinstance(cards_per_hand, int)
+        or isinstance(cards_per_hand, bool)
+    ):
         raise TypeError("cards_per_hand must be an integer")
     if number_of_hands <= 0:
         raise ValueError("number_of_hands must be positive")
@@ -56,6 +64,8 @@ def deal(number_of_hands, cards_per_hand):
 
 
 def poker_classification(hand):
+    # An ace can be low (1) or high (above a king) in a straight.
+    """Return the poker hand's classification."""
     if not isinstance(hand, set):
         raise TypeError("hand must be a set")
     if len(hand) != 5:
@@ -70,9 +80,8 @@ def poker_classification(hand):
     sorted_ranks = sorted(ranks)
     is_straight = (
         sorted_ranks == list(range(sorted_ranks[0], sorted_ranks[0] + 5))
-        or sorted_ranks == [1, 10, 11, 12, 13]
+        or sorted_ranks == ACE_HIGH_STRAIGHT
     )
-
     if is_straight and is_flush:
         if set(ranks) == {1, 10, 11, 12, 13}:
             return "Royal Flush"
