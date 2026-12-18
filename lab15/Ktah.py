@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 import math
 import pygame
+import random
 
 pygame.init()
 WIDTH, HEIGHT = 1024, 768
@@ -64,10 +65,19 @@ class Zombie(Agent):
 
 player = Player()
 zombies = [
-    Zombie(x=20, y=20, speed=1.8),
-    Zombie(x=WIDTH-20, y=20),
-    Zombie(x=20, y=HEIGHT-20, speed=2.5),
-    Zombie(x=WIDTH-50, y=HEIGHT-50, speed=0.9)]
+    Zombie(
+        x=random.randint(20, WIDTH - 20),
+        y=random.randint(20, HEIGHT - 20),
+        speed=random.uniform(1, 4),
+        radius=random.randint(10, 45),
+        color=(
+            random.randint(0, 255),
+            random.randint(0, 255),
+            random.randint(0, 255)
+        )
+    )
+    for _ in range(8)
+]
 
 
 def draw_scene():

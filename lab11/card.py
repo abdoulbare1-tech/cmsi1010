@@ -33,3 +33,12 @@ def shuffled_deck():
 def deal_one_five_card_hand():
     deck = shuffled_deck()
     return set(deck[:5])
+
+
+def deal_two_five_card_hands():
+    deck = shuffled_deck()
+
+    hand1 = set(deck[:5])
+    hand2 = set(deck[5:10])
+
+    return hand1, hand2

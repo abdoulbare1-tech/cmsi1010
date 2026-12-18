@@ -44,7 +44,15 @@ ufos = [
     UFO(x=200, y=100, speed=3.5, width=80, height=20),
     UFO(x=400, y=150, color=(1, 160, 160), width=120, speed=3),
     UFO(x=600, y=200, color=(20, 220, 160), speed=4),
-    UFO(x=150, y=180, color=(100, 200, 255), speed=10, width=200, height=50)]
+    UFO(x=150, y=180, color=(100, 200, 255), speed=10, width=200, height=50),
+
+    # additional UFOs
+    UFO(x=100, y=250, color=(255, 0, 0), speed=2),
+    UFO(x=300, y=300, color=(255, 100, 200), speed=5, width=80),
+    UFO(x=500, y=350, color=(0, 0, 255), speed=3, width=130),
+    UFO(x=650, y=80, color=(255, 255, 0), speed=6, height=40),
+    UFO(x=350, y=200, color=(128, 0, 128), speed=8, width=150, height=45)
+]
 
 
 def draw_scene():

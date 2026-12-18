@@ -34,5 +34,29 @@ countries = {
         "coordinates": (64.1470, -21.9408),
         "region": "Northern Europe",
         "landmarks": ["Blue Lagoon", "Hallgrímskirkja", "Gullfoss Waterfall"]
+    },
+    "france": {
+        "capital": "Paris",
+        "coordinates": (48.8566, 2.3522),
+        "region": "Western Europe",
+        "landmarks": ["Eiffel Tower", "Louvre Museum", "Palace of Versailles"]
+    },
+    "japan": {
+        "capital": "Tokyo",
+        "coordinates": (35.6762, 139.6503),
+        "region": "East Asia",
+        "landmarks": ["Mount Fuji", "Tokyo Tower", "Fushimi Inari Shrine"]
+    },
+    "kenya": {
+        "capital": "Nairobi",
+        "coordinates": (-1.2921, 36.8219),
+        "region": "East Africa",
+        "landmarks": ["Maasai Mara", "Mount Kenya", "Lake Nakuru"]
+    },
+    "brazil": {
+        "capital": "Brasília",
+        "coordinates": (-15.7975, -47.8919),
+        "region": "South America",
+        "landmarks": ["Christ the Redeemer", "Iguazu Falls", "Amazon Rainforest"]
     }
 }

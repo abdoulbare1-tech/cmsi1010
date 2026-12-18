@@ -21,6 +21,23 @@ class Person:
         # Half or full, we don't care
         return same_mom or same_dad
 
+    def get_grandparents(self):
+        grandparents = []
+
+        if self.mom:
+            if self.mom.mom:
+                grandparents.append(self.mom.mom)
+            if self.mom.dad:
+                grandparents.append(self.mom.dad)
+
+        if self.dad:
+            if self.dad.mom:
+                grandparents.append(self.dad.mom)
+            if self.dad.dad:
+                grandparents.append(self.dad.dad)
+
+        return grandparents
+
     def __str__(self):
         span = f"({self.born or '?'}-{self.died or '?'})"
         mom = f"{self.mom.name if self.mom is not None else '?'}"
@@ -66,7 +83,11 @@ francesco = Person("Francesco Alioto", born="c1813", died="c1880")
 maria = Person("Maria Alioto", born="1834",
                died=">1908", mom=vittoria, dad=francesco)
 concetta = Person("Concetta Buccafusca", born="c1795", died="1843")
-giuseppe = Person("Giuseppe Riggitano", born="c1786", died="1864")
+domenica = Person("Domenica Mandolfo")
+fillipo = Person("fillipo Riggitano")
+santi = Person("Santi Riggitano", born="c1754",
+               died="c1814", mom=domenica, dad=fillipo)
+giuseppe = Person("Giuseppe Riggitano", born="c1786", died="1864", dad=santi)
 santo = Person("Santo Riggitano", born="1824",
                died="c1898", mom=concetta, dad=giuseppe)
 salvatore = Person("Salvatore Riggitano", born="1876",
@@ -103,3 +124,8 @@ p2 = Person("Joseph Martinez", mom=p3, dad=p4)
 print(p1.is_sibling_of(p2))
 
 leo.print_family_tree()
+print("\nLeo's grandparents:")
+for grandparent in leo.get_grandparents():
+    print(grandparent)
+unknown_person = Person("Unknown Person")
+print(unknown_person.get_grandparents())

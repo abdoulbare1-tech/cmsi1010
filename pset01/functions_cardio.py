@@ -1,4 +1,7 @@
 
+"""Functions practice for pset01."""
+
+
 def print_square(n):
     """
     Print a square of asterisks with side length n.
@@ -8,8 +11,7 @@ def print_square(n):
     ***
     ***
     """
-
-    for count in range(n):
+    for _ in range(n):
         print("*" * n)
 
 
@@ -17,10 +19,7 @@ def is_odd(n):
     """
     Return True if n is odd, False otherwise.
     """
-    if n % 2 != 0:
-        return True
-    else:
-        return False
+    return n % 2 != 0
 
 
 def median_of_three(a, b, c):
@@ -34,39 +33,32 @@ def is_palindrome(s):
     """
     Return True if the string s is a palindrome, False otherwise.
 
-    A palindrome reads the same forwards and backwards. You can
-    implement it as a simple check to see if s is equal to its
-    reversal.
+    A palindrome reads the same forwards and backwards.
     """
     return s == s[::-1]
 
 
 def factorial(n):
     """
-    Return the factorial of n.
-
-    The factorial of a non-negative integer n is the product of all
-    positive integers less than or equal to n. Please implement this
-    function with a for loop.
+    Return the factorial of n using a for loop.
     """
-    product = 1
-    for i in range(1, n+1):
-        product *= i
-    return product
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
 
 
 def count_of_latin_vowels(s):
     """
     Return the number of vowels in the string s.
 
-    The vowels are 'a', 'e', 'i', 'o', and 'u'. You can implement this
-    function using a for loop to iterate through the string.
+    The vowels are 'a', 'e', 'i', 'o', and 'u'.
     """
-    vowels = 0
-    for i in s:
-        if i in 'aeiouAEIOU':
-            vowels += 1
-    return vowels
+    count = 0
+    for char in s:
+        if char in "aeiouAEIOU":
+            count += 1
+    return count
 
 
 def at_beginning_or_end(part, whole):
@@ -80,8 +72,8 @@ def longest_string(strings):
     """
     Return the longest string from a list of strings.
 
-    If there are multiple strings with the same maximum length, return
-    the first one encountered.
+    If multiple strings have the same maximum length,
+    return the first one encountered.
     """
     longest = ""
     for string in strings:
@@ -94,10 +86,9 @@ def collatz(n):
     """
     Return the Collatz sequence starting from n.
 
-    The Collatz sequence is defined as follows:
-    - If n is even, the next term is n / 2.
-    - If n is odd, the next term is 3n + 1.
-    - The sequence ends when it reaches 1.
+    If n is even, the next term is n / 2.
+    If n is odd, the next term is 3n + 1.
+    The sequence ends when it reaches 1.
     """
     sequence = [n]
     while n != 1:
@@ -112,18 +103,22 @@ def collatz(n):
 def test_print_square():
     import io
     import contextlib
+
     f = io.StringIO()
     with contextlib.redirect_stdout(f):
         print_square(2)
     assert f.getvalue() == "**\n**\n"
+
     f = io.StringIO()
     with contextlib.redirect_stdout(f):
         print_square(5)
     assert f.getvalue() == "*****\n*****\n*****\n*****\n*****\n"
+
     f = io.StringIO()
     with contextlib.redirect_stdout(f):
         print_square(1)
     assert f.getvalue() == "*\n"
+
     f = io.StringIO()
     with contextlib.redirect_stdout(f):
         print_square(0)
@@ -207,4 +202,5 @@ test_count_of_latin_vowels()
 test_at_beginning_or_end()
 test_longest_string()
 test_collatz()
+
 print("All tests passed!")

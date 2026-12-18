@@ -1,5 +1,11 @@
 import pytest
-from card import Card, standard_deck, shuffled_deck, deal_one_five_card_hand
+from card import (
+    Card,
+    standard_deck,
+    shuffled_deck,
+    deal_one_five_card_hand,
+    deal_two_five_card_hands
+)
 
 
 def test_valid_cards():
@@ -71,3 +77,18 @@ def test_deal_one_five_card_hand():
     assert isinstance(hand, set)
     assert len(hand) == 5
     assert all(isinstance(card, Card) for card in hand)
+
+
+def test_deal_two_five_card_hands():
+    hand1, hand2 = deal_two_five_card_hands()
+
+    assert isinstance(hand1, set)
+    assert isinstance(hand2, set)
+
+    assert len(hand1) == 5
+    assert len(hand2) == 5
+
+    assert hand1.isdisjoint(hand2)
+
+    assert all(isinstance(card, Card) for card in hand1)
+    assert all(isinstance(card, Card) for card in hand2)

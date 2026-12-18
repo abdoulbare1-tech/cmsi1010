@@ -27,5 +27,14 @@ def random_sentence():
     return " ".join(sentence) + "."
 
 
-for _ in range(5):
-    print(random_sentence())
+def random_paragraph():
+    number_of_sentences = random.randint(3, 8)
+    sentences = []
+
+    for _ in range(number_of_sentences):
+        sentences.append(random_sentence())
+
+    return " ".join(sentences)
+
+
+print(random_paragraph())

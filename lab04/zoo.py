@@ -10,6 +10,9 @@ def show_all_animals():
     print("• Clover the Bunny 🐇")
     print("• Coco the Baby Goat 🐐")
     print("• Arno the Alligator 🐊")
+    print("• Daisy the Duck 🦆")
+    print("• Max the Monkey 🐒")
+    print("• Bella the Turtle 🐢")
 
 
 def pet_animal(animal):
@@ -19,6 +22,12 @@ def pet_animal(animal):
         print("Coco the Baby Goat thanks you! 🥰")
     elif animal == "arno":
         print("Actually, we cannot allow you to pet Arno. ⛔️")
+    elif animal == "daisy":
+        print("Daisy the Duck is happy to see you! 🦆")
+    elif animal == "max":
+        print("Max the Monkey loves getting attention! 🐒")
+    elif animal == "bella":
+        print("Bella the Turtle is happy you visited! 🐢")
     else:
         print("Sorry, I don't know that animal")
 
@@ -41,4 +50,3 @@ while keep_going:
         keep_going = False
     else:
         print("Sorry, I don't understand that command.")
-

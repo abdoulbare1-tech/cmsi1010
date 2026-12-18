@@ -20,7 +20,8 @@ def random_hint(country):
             hint = "where you can find " + random.choice(country["landmarks"])
         case "distance":
             los_angeles = (34.0522, -118.2437)
-            from_LA = haversine(los_angeles, country["coordinates"], unit="km")
+            from_LA = round(
+                haversine(los_angeles, country["coordinates"], unit="km"))
             hint = "approximately " + str(from_LA) + " km from Los Angeles"
     return "Carmen is in a country " + hint
 

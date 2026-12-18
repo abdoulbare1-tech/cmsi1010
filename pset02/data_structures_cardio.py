@@ -6,7 +6,7 @@ def third_element(t):
     raise an IndexError.
     """
     if not isinstance(t, tuple):
-        raise TypeError
+        raise TypeError("t must be a tuple")
     return t[2]
 
 
@@ -18,7 +18,7 @@ def reverse_pair(t):
     ValueError.
     """
     if not isinstance(t, tuple):
-        raise TypeError
+        raise TypeError("t must be a tuple")
     if len(t) != 2:
         raise ValueError
     return (t[1], t[0])
@@ -33,9 +33,9 @@ def middle_element_of_list(a):
     TypeError.
     """
     if not isinstance(a, list):
-        raise TypeError
+        raise TypeError("a must be a list")
     if len(a) == 0:
-        raise IndexError
+        raise IndexError("The list is empty")
     return a[(len(a) - 1) // 2]
 
 
@@ -45,7 +45,7 @@ def unique_elements(a):
     If a is not a list, raise a TypeError.
     """
     if not isinstance(a, list):
-        raise TypeError
+        raise TypeError("a must be a list")
     return set(a)
 
 
@@ -55,7 +55,7 @@ def contains_duplicates(a):
     and False otherwise. If a is not a list, raise a TypeError.
     """
     if not isinstance(a, list):
-        raise TypeError
+        raise TypeError("a must be a list")
     return len(a) != len(set(a))
 
 
@@ -65,7 +65,7 @@ def is_superset(a, b):
     If either a or b is not a set, raise a TypeError.
     """
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError
+        raise TypeError("a must be a sets")
     return a.issuperset(b)
 
 
@@ -75,7 +75,7 @@ def is_subset(a, b):
     If either a or b is not a set, raise a TypeError.
     """
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError
+        raise TypeError("a must be a sets")
     return a.issubset(b)
 
 
@@ -85,7 +85,7 @@ def is_disjoint(a, b):
     and False otherwise. If either a or b is not a set, raise a TypeError.
     """
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError
+        raise TypeError("a must be a sets")
     return a.isdisjoint(b)
 
 
@@ -98,7 +98,7 @@ def most_frequent_value_or_values(d):
     dictionary, raise a TypeError.
     """
     if not isinstance(d, dict):
-        raise TypeError
+        raise TypeError("d must be a dictionary")
     if not d:
         return set()
     counts = {}
@@ -115,7 +115,7 @@ def key_is_in_both_dictionaries(d1, d2, key):
     raise a TypeError.
     """
     if not isinstance(d1, dict) or not isinstance(d2, dict):
-        raise TypeError
+        raise TypeError("d1 and d2 must be a dictionaries")
     return key in d1 and key in d2
 
 
@@ -131,7 +131,7 @@ def word_frequencies(s):
     If s is not a string, raise a TypeError.
     """
     if not isinstance(s, str):
-        raise TypeError
+        raise TypeError("s must be a string")
     words = s.split()
     frequencies = {}
     for word in words:
